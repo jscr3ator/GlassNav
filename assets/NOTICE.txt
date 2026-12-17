@@ -1,0 +1,9 @@
+The lens shader in Lens.java adapts the Apache 2.0 AndroidLiquidGlass refraction
+and dispersion algorithm by Kyant (Kyant0/AndroidLiquidGlass), as mirrored in
+compose-miuix-ui and used in KernelSU Manager (64b69190).
+Changes for GlassNav include capsule-specific geometry, a cropped Android
+RenderNode for the second lens, in-app tab compositing and adaptive sampling.
+See Apache-2.0.txt. Sources:
+https://github.com/Kyant0/AndroidLiquidGlass
+https://github.com/compose-miuix-ui/miuix
+https://github.com/tiann/KernelSU/tree/64b69190d1afabf23262391cb55149ce078904ff/manager/app/src/main/java/me/weishu/kernelsu/ui/component

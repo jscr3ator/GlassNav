@@ -1,0 +1,27 @@
+# Android and Gradle outputs
+build/
+.gradle/
+.kotlin/
+.idea/
+*.iml
+local.properties
+*.apk
+*.aab
+*.idsig
+*.dex
+*.class
+
+# Signing and local configuration
+*.p12
+*.pfx
+*.keystore
+*.jks
+*.key
+*.pk8
+*.pem
+*.lineage
+keystore.properties
+signing.properties
+.env
+.env.*
+*.log

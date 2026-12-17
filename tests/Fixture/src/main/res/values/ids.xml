@@ -1,0 +1,9 @@
+<resources>
+    <item type="id" name="tab_bar"/>
+    <item type="id" name="tab_icon"/>
+    <item type="id" name="feed_tab"/>
+    <item type="id" name="clips_tab"/>
+    <item type="id" name="direct_tab"/>
+    <item type="id" name="search_tab"/>
+    <item type="id" name="profile_tab"/>
+</resources>
