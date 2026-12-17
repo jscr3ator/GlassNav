@@ -19,6 +19,7 @@ local.properties
 *.key
 *.pk8
 *.pem
+lineage
 *.lineage
 keystore.properties
 signing.properties
