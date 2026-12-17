@@ -2,9 +2,9 @@
 
 Liquid glass for bottom tabs **inside Android apps**. Tap a tab to move the lens, or hold and drag it across the row. The app keeps its icons, labels, badges and navigation actions. The system gesture bar stays unchanged.
 
-<img src="docs/preview.png" alt="GlassNav standalone preview with four tabs above a lake" width="270">
+![Tapping and dragging between Dawn, Tide, Dusk and Night in the standalone preview](docs/preview.gif)
 
-[Releases](https://github.com/jscr3ator/GlassNav/releases) · [Build and test](docs/development.md) · [Report an issue](https://github.com/jscr3ator/GlassNav/issues/new)
+[Releases](https://github.com/jscr3ator/GlassNav/releases) · [Full preview screen](docs/preview.png) · [Build and test](docs/development.md) · [Report an issue](https://github.com/jscr3ator/GlassNav/issues/new)
 
 ## Try it
 
@@ -19,9 +19,17 @@ For other apps, you need an active LSPosed or Vector installation with legacy Xp
 
 **Scope carefully.** Xposed modules run inside the apps you select. Leave System Framework, System UI, root managers, banking apps, password managers and other sensitive apps out of scope. Save work before force-stopping an app. A reboot may end temporary root.
 
+**Upgrading from the original 0.9.23 APK?** This beta includes a [signing key rotation](docs/development.md#signing). You can install it in place. Android normally blocks installing the older build over this one. To turn the effect off, disable GlassNav and restart the affected apps.
+
+## How it finds tabs
+
+Android has no universal marker for in-app navigation. GlassNav looks near the bottom of the current window for aligned controls. It checks spacing, size, view names and which control is selected. Compose and some custom views expose virtual controls through Android's accessibility node provider.
+
+Taps go to the app as usual. At the end of a drag, GlassNav asks the destination to perform its own click. It checks the target again because an app can replace a tab while the lens is moving. A separate action such as Create can look like a tab. GlassNav checks for a button role on the control and its Compose children before committing a drag.
+
 ## Compatibility
 
-This is a beta. Android has no universal marker for in-app navigation. GlassNav checks position, spacing, tab roles and selection. It can recognize native views, Compose tabs and some custom controls that expose virtual tabs. App updates can change these signals.
+This is a beta. App updates can change which controls GlassNav recognizes and what it can draw behind them.
 
 | Layout | What to expect |
 | --- | --- |

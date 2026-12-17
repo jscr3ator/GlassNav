@@ -47,7 +47,7 @@ bash tests/smoke.sh
 bash tests/gestures.sh
 ```
 
-The smoke suite checks attachment counts, rendering paths, secure windows, scrolling, layout changes and crash logs. The gesture test checks a Compose player. Dragging between destinations should select a tab. Dragging onto Create should leave the action count unchanged. Tapping Create should increment it once.
+The smoke suite checks attachment counts, rendering paths, secure windows, scrolling, layout changes and crash logs. The gesture test reads the fixture's tab index and action count from UI Automator. It covers a four-slot player with Create at the end and a five-slot social row with Create in the middle. Dragging between destinations should select a tab. Dragging onto Create should leave the action count unchanged. Tapping Create should increment it once.
 
 For a visual check, run one of these commands at a time.
 
@@ -62,7 +62,9 @@ Check badge digits and selection after scrolling the dashboard, clearance under 
 
 ## Verification
 
-The host tests cover 58 navigation rules, spring motion, 6,400 simulated gestures and 20,012 generated layouts. The fit test reports 4,215 overflow cases, including intentionally crowded labels. These synthetic counts do not estimate the failure rate in apps.
+The host tests cover 58 navigation checks, spring motion, 6,400 simulated gestures and 20,012 layouts. The fit test reports 4,215 overflow cases, including 1,241 of the 10,000 randomized rows with label widths capped at 85% of the tab. Overflow means the measured artwork may extend beyond the inner pill. These synthetic counts do not estimate the failure rate in apps.
+
+The signed 0.9.24-beta.1 build passed both Compose gesture scenarios on an Android 17 emulator. The original build could trigger Create on a drag because Compose exposed a generic clickable parent and put the button role on a child. The fix checks that role when committing a drag. The test app confirms that the action still works on a direct tap.
 
 On a Galaxy S25+ running 0.9.23, the Spotify selection pill sometimes appeared only after the first tap. Speedtest reported a fit warning despite visible labels. YouTube Studio dropped frames during some transitions. Immich's Flutter Photos screen and Canva's Lite WebView kept their original navigation. Treat these as open limitations. Battery drain over extended use has not been measured.
 

@@ -146,6 +146,21 @@ final class Detector {
                     host.getLayoutDirection()==View.LAYOUT_DIRECTION_RTL);
         }
 
+        // Compose may put Role.Button on a synthetic child of a generic
+        // clickable View. Inspect only the drag destination, never each frame.
+        private static boolean allowsDrag(AccessibilityNodeProvider provider,
+                                          AccessibilityNodeInfo item) throws ReflectiveOperationException {
+            if (isTab(item)) return true;
+            if (!item.isClickable() || "android.widget.Button".equals(item.getClassName())) return false;
+            int count=item.getChildCount();
+            if (count>8) return false;
+            for (int i=count-1;i>=0;i--) {
+                AccessibilityNodeInfo child=provider.createAccessibilityNodeInfo(childId(item,i));
+                if (child==null || "android.widget.Button".equals(child.getClassName())) return false;
+            }
+            return true;
+        }
+
         // Open a tab the way an accessibility service would. The app still
         // decides whether it navigates. Never synthesize touch events.
         boolean click(int slot) {
@@ -161,7 +176,7 @@ final class Detector {
                             || childId(parent,nodes.positions[slot])!=nodes.ids[slot]) return false;
                     AccessibilityNodeInfo item=p.createAccessibilityNodeInfo(nodes.ids[slot]);
                     return item!=null && item.isEnabled() && item.isVisibleToUser() && !item.isEditable()
-                            && !item.isScrollable() && (nodes.action<0 || isTab(item))
+                            && !item.isScrollable() && (nodes.action<0 || isTab(item)) && allowsDrag(p,item)
                             && p.performAction(nodes.ids[slot],AccessibilityNodeInfo.ACTION_CLICK,null);
                 }
                 View cell=buttons[slot], v=control(cell);
