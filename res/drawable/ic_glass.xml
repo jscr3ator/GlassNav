@@ -1,8 +1,31 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="96dp" android:height="96dp" android:viewportWidth="96" android:viewportHeight="96">
-    <path android:fillColor="#0C2039" android:pathData="M25,3 H71 Q93,3 93,25 V71 Q93,93 71,93 H25 Q3,93 3,71 V25 Q3,3 25,3"/>
-    <path android:fillColor="#65E3D2" android:pathData="M28,32 A16,16 0,1 0,60 32 A16,16 0,1 0,28 32"/>
-    <path android:fillColor="#6599FD" android:pathData="M42,63 A13,13 0,1 0,68 63 A13,13 0,1 0,42 63"/>
-    <path android:fillColor="#9294DCFF" android:strokeColor="#D7FFFF" android:strokeWidth="2" android:pathData="M30,32 H66 A16,16 0,0 1,66 64 H30 A16,16 0,0 1,30 32"/>
-    <path android:fillColor="#B8FFFFFF" android:pathData="M19,48 A11,11 0,1 0,41 48 A11,11 0,1 0,19 48"/>
+    <!-- Rounded-square tile, a cool navy fading to near-black. -->
+    <path android:pathData="M25,3 H71 Q93,3 93,25 V71 Q93,93 71,93 H25 Q3,93 3,71 V25 Q3,3 25,3">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="48" android:startY="3" android:endX="48" android:endY="93"
+                android:startColor="#FF132C4A" android:endColor="#FF081424"/>
+        </aapt:attr>
+    </path>
+    <!-- A pill-shaped nav bar, the shape GlassNav draws its glass on. -->
+    <path android:fillColor="#389AB9E0" android:strokeColor="#C7E7FBFF" android:strokeWidth="2"
+        android:pathData="M36,33 H60 A15,15 0,0 1,60 63 H36 A15,15 0,0 1,36 33"/>
+    <!-- The lens: a glassy sphere sitting in the bar, teal into indigo. -->
+    <path android:pathData="M27.5,48 A13.5,13.5 0,1 0,54.5 48 A13.5,13.5 0,1 0,27.5 48">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear"
+                android:startX="31.55" android:startY="37.2" android:endX="51.8" android:endY="60.15">
+                <item android:offset="0" android:color="#FF83F2E1"/>
+                <item android:offset="0.55" android:color="#FF5FB4EF"/>
+                <item android:offset="1" android:color="#FF6B7CF5"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#390A1A33" android:pathData="M29,52 A13.5,13.5 0,0 0,53,53.5 A14.5,10 0,0 1,29,52"/>
+    <path android:fillColor="#99FFFFFF" android:pathData="M30.2,41.5 A6.3,3.8 0,1 0,42.8,41.5 A6.3,3.8 0,1 0,30.2,41.5"/>
+    <!-- Two quiet dots, the other tabs the lens passes over. -->
+    <path android:fillColor="#6BD7E6FF" android:pathData="M56.8,48 A3.2,3.2 0,1 0,63.2,48 A3.2,3.2 0,1 0,56.8,48"/>
+    <path android:fillColor="#6BD7E6FF" android:pathData="M65.8,48 A3.2,3.2 0,1 0,72.2,48 A3.2,3.2 0,1 0,65.8,48"/>
 </vector>
