@@ -2,6 +2,19 @@
 
 Liquid glass for bottom tabs **inside Android apps**. Tap a tab to move the lens, or hold and drag it across the row. The app keeps its icons, labels, badges and navigation actions. The system gesture bar stays unchanged.
 
+## On a real phone
+
+Screenshots of GlassNav running inside other apps.
+
+| | |
+| --- | --- |
+| ![Liquid glass tab bar in X](docs/screenshots/x.png) | ![Lifted lens over Reels in Instagram](docs/screenshots/instagram.png) |
+| X | Instagram |
+| ![Lens over Search in Spotify](docs/screenshots/spotify.png) | ![Glass tab bar in Reddit](docs/screenshots/reddit.png) |
+| Spotify | Reddit |
+
+## Preview
+
 ![Tapping and dragging between Dawn, Tide, Dusk and Night in the standalone preview](docs/preview.gif)
 
 [Releases](https://github.com/jscr3ator/GlassNav/releases) · [Full preview screen](docs/preview.png) · [Build and test](docs/development.md) · [Report an issue](https://github.com/jscr3ator/GlassNav/issues/new)
